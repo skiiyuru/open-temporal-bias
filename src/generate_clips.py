@@ -2,9 +2,9 @@
 
 Run from src/:
 
-    nohup uv run python generate_clips.py --run run1 --hours 6.5 >> outputs/run1/generate.log 2>&1 &
+    nohup uv run python generate_clips.py --run <run_name> --hours 6.5 >> outputs/<run_name>/generate.log 2>&1 &
 
-and follow it with `tail -f outputs/run1/generate.log`.
+and follow it with `tail -f outputs/<run_name>/generate.log`.
 """
 
 import argparse

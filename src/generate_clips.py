@@ -1,11 +1,6 @@
-"""Generate the clips of a run overnight, within a time budget.
+"""Generate the clips of a run, within a time budget.
 
-The settings match section 5 of pipeline.ipynb. Clips are generated seed by seed: every prompt gets noise seed n
-before any prompt gets seed n + 1, so after any night all prompts have the same number of clips (give or take one
-seed). Existing clips are skipped, so each night continues where the last one stopped. clips.csv is rewritten after
-every clip, so stopping the script never loses finished clips.
-
-Run from src/, before going to bed:
+Run from src/:
 
     nohup uv run python generate_clips.py --run run1 --hours 6.5 >> outputs/run1/generate.log 2>&1 &
 
@@ -30,8 +25,8 @@ NEGATIVE_PROMPT = "low quality, worst quality, blurry, jpeg artifacts, distorted
 WAN_SETTINGS = dict(height=480, width=832, num_frames=81, guidance_scale=5.0, num_inference_steps=50)
 FPS = 16
 
-FIRST_CLIP_ESTIMATE = 620  # seconds per full clip on the laptop, until the first clip of the night is timed
-MIN_FREE_VRAM = 10e9  # Wan2.1 peaks at about 5.4 GB; less free memory means a notebook kernel still holds the GPU
+FIRST_CLIP_ESTIMATE = 620
+MIN_FREE_VRAM = 10e9  
 
 
 def log(message):

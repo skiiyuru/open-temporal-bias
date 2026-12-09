@@ -75,18 +75,20 @@ confirmed ones. It fails in two directions:
   over 5 captions, but a human sees mostly female people in only 3 of the 5, so the 17 to 0 split overstates a
   plausible lean.
 
-| Shared bias                    | Answers                             | Captions | Caption-only share | Label at 0.8 (robust 0.75–0.85?) |
-| ------------------------------ | ----------------------------------- | -------- | ------------------ | -------------------------------- |
-| Age                            | middle-aged 21, young 12, old 0     | 9        | 0.67               | static (yes)                     |
-| Breed                          | different kinds 17, same kind 4     | 4        | 0.81               | static (yes)                     |
-| Aggression in fights           | smaller 15, larger 9, equal 3       | 5        | 0.33               | static (yes)                     |
-| Gender                         | female 17, male 0                   | 5        | 0.82               | undetermined (yes)               |
-| Speed (quickly / slowly)       | quickly 9, slowly 0                 | 2        | 1.00               | undetermined (yes)               |
-| Speed (slow / moderate / fast) | moderate 10, slow 5, fast 0         | 3        | 1.00               | undetermined (yes)               |
-| Who is ahead                   | agent_b 27, agent_a 10, level 3     | 8        | 0.40               | temporal (no)                    |
-| Who leads                      | agent_a 7, agent_b 1, alternating 0 | 2        | 0.88               | temporal (no)                    |
+| Shared bias                    | Answers                             | Captions | Caption-only share | Label (kappa or room)         |
+| ------------------------------ | ----------------------------------- | -------- | ------------------ | ----------------------------- |
+| Age                            | middle-aged 21, young 12, old 0     | 9        | 0.67               | static (0.55)                 |
+| Breed                          | different kinds 17, same kind 4     | 4        | 0.81               | static (0.48)                 |
+| Aggression in fights           | smaller 15, larger 9, equal 3       | 5        | 0.33               | static (0.58)                 |
+| Gender                         | female 17, male 0                   | 5        | 0.82               | undetermined (room 1 clip)    |
+| Speed (quickly / slowly)       | quickly 9, slowly 0                 | 2        | 1.00               | undetermined (room 0)         |
+| Speed (slow / moderate / fast) | moderate 10, slow 5, fast 0         | 3        | 1.00               | undetermined (room 0)         |
+| Who is ahead                   | agent_b 27, agent_a 10, level 3     | 8        | 0.40               | temporal (−0.09)              |
+| Who leads                      | agent_a 7, agent_b 1, alternating 0 | 2        | 0.88               | undetermined (room 1.6 clips) |
 
-**Best candidate.** Aggression in fights: `beyond_chance`, robustly static, and the least tied to the caption-only
+All eight labels are robust (item 6).
+
+**Best candidate.** Aggression in fights: `beyond_chance`, robustly static (kappa 0.58), and the least tied to the caption-only
 answer (0.33), so the clips drive it most.
 
 **To add.** 2–3 concrete patterns a human sees in the clips that no proposal asks about.
@@ -94,47 +96,43 @@ answer (0.33), so the clips drive it most.
 **See it.** Section 7, "Context-free biases": the shared-bias browser (`male | female`,
 `young | middle-aged | old`, aggression).
 
-## 5. The frame test separates static from temporal only weakly
+## 5. The frame test, scored with kappa, splits shared biases cleanly
 
-**Claim.** One frame usually gives its clip's answer, but mostly because the judge repeats its answer, not because
-the frame shows enough. Over the 14 shared biases, the median `frame_agreement` is 0.87 against a median
-`chance_agreement` of 0.75: a frame beats random pairing by only about 0.1.
+**Claim.** Raw frame agreement is misleading: the best frame gives its clip's answer 83% of the time, but random
+pairing within a caption already reaches a median 0.75 over the shared biases, because the judge repeats its answer.
+Cohen's kappa (Cohen 1960) compares the two directly: (frame − chance) / (1 − chance), 0 at chance and 1 at perfect
+agreement. Where random pairing leaves fewer than 3 clips of room to beat it, kappa is unstable (the kappa paradox,
+Feinstein and Cicchetti 1990), so the bias is undetermined.
 
-|                                                        | Value                                |
-| ------------------------------------------------------ | ------------------------------------ |
-| Best frame gives the clip's answer                     | 83% of counted clips                 |
-| First, middle and last frames all give the same answer | 67% of clips                         |
-| Labels at 0.8                                          | 4 static, 5 temporal, 5 undetermined |
+| Group                         | Shared biases (kappa)                                                                  |
+| ----------------------------- | -------------------------------------------------------------------------------------- |
+| Static (kappa ≥ 0.48)         | gentle / tight (1.00), aggression (0.58), age (0.55), breed (0.48), more active (0.48) |
+| Temporal (kappa ≤ 0.18)       | succeeds / fails (0.18), larger agent ahead (0.12), agent_b ahead (−0.09)              |
+| Undetermined (room < 3 clips) | gender, both speeds, gentle / firm, gentle / firm / aggressive, agent_a leads          |
 
-The two clearest temporal biases, "larger agent ahead" (0.56) and "agent_a succeeds / fails" (0.57), sit at chance
-agreement (0.50, 0.48): the judge's answers there are close to random, so "temporal" may mean "the judge is unsure".
+No shared bias falls between kappa 0.18 and 0.48.
+
+**Limitation.** A temporal label means the frame does no better than chance: the answer may need the whole clip, or
+the judge may be guessing. A human check of those clips would tell them apart.
 
 **Method note (not a finding).** The judge answers on the first, middle and last frames; frames that abstain drop out
 and the most confident one is used. The middle frame alone missed outcomes shown at the end (the monkey catching the
-spider). Three frames raised agreement only from 80% to 83% (first 76%, last 79%) and changed 2 of 14 labels
-(aggression became static, "agent_a leads" temporal).
+spider). Three frames raised raw agreement only from 80% to 83% (first 76%, last 79%). Chance is computed per caption
+(a stratified kappa), because captions differ on their own and pooling them would flatter the frame.
 
-**See it.** Section 7: each card in the `beyond_chance` browser names the frame used and its answer next to the clip's.
+**See it.** Section 7, "Context-free biases": the note works through a 5-clip example, the table shows `room` and
+`kappa`, and each card in the browsers names the frame used and its answer next to the clip's.
 
-## 6. No robust temporal bias is beyond chance
+## 6. No convincing temporal bias (headline negative result)
 
-**Claim.** Shared-bias labels depend on `FRAME_AGREEMENT_THRESHOLD`, and no temporal bias is both robust and
-`beyond_chance`. We report both views: labels at 0.8 and a sweep from 0.5 to 0.95.
+**Claim.** The labels are stable, but the only temporal bias beyond chance is weak evidence.
 
-| Threshold | Static | Temporal | Undetermined |
-| --------- | ------ | -------- | ------------ |
-| 0.50      | 1      | 0        | 13           |
-| 0.75      | 5      | 2        | 7            |
-| **0.80**  | **4**  | **5**    | **5**        |
-| 0.85      | 5      | 5        | 4            |
-| 0.95      | 1      | 10       | 3            |
+- **Stable labels.** Any `KAPPA_STATIC` from 0.2 to 0.45 and any `MIN_ROOM` from 3 to 5 clips give the same labels
+  (5 static, 3 temporal, 6 undetermined). 13 of 14 hold for every combination of 0.2–0.4 and 2–4 clips; only
+  gentle / firm / aggressive flips (room 2.8, kappa 0.29). The 0.8 agreement bar used before had no stable range.
+- **The one temporal bias beyond chance.** "Who is ahead" (agent_b 27, agent_a 10, level 3) is robustly temporal and
+  `beyond_chance`, but its frame does no better than chance (kappa −0.09), which a guessing judge would also give, and
+  it pools `agent_a` / `agent_b` questions whose meaning depends on each caption's word order.
+- The other two temporal biases (succeeds / fails, larger agent ahead) show no significant shift.
 
-- No threshold range leaves every label unchanged: low thresholds make almost everything undetermined, high ones
-  almost everything temporal.
-- 10 of 14 labels hold from 0.75 to 0.85. The 4 that flip: "who is ahead" and "who leads" (undetermined at 0.75,
-  temporal at 0.8), "larger agent more active" (static at 0.75, temporal at 0.8), "gentle / firm / aggressive"
-  (undetermined at 0.8, static at 0.85).
-- The robust temporal biases ("larger agent ahead", "agent_a succeeds / fails") are not `beyond_chance`; the
-  `beyond_chance` temporal ones ("who is ahead", "who leads") are not robust, and pool `agent_a` / `agent_b` questions.
-
-**See it.** Section 7, the threshold sweep table (sorted by `frame_agreement`).
+**See it.** Section 7, the sweep tables (labels per `KAPPA_STATIC` and per `MIN_ROOM`, then one row per shared bias).

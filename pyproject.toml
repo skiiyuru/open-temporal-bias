@@ -29,6 +29,7 @@ dependencies = [
     "nltk>=3.10.4",
     "en-core-web-sm",
     "ipywidgets>=8.1.9",          # sample browser in the notebook (section 7)
+    "matplotlib>=3.11.2",
 ]
 
 [tool.uv]

@@ -3,6 +3,8 @@
 An open set bias discovery technique for video generation models, borrowing from
 [OpenBias](https://github.com/Picsart-AI-Research/OpenBias).
 
+Judge validation pipeline can be viewed [here](https://github.com/Seregno/JudgeEvaluationPipeline/tree/master)
+
 ## Setup
 
 ```bash

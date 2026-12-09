@@ -1,0 +1,9 @@
+# packages for the three analysis notebooks (llm_stages_viewer, judges_viewer, bias_vs_alignment_gate)
+numpy
+pandas>=2.0
+matplotlib>=3.7
+ipywidgets>=8.0
+jupyterlab>=4.0
+huggingface_hub>=0.30
+av
+pillow

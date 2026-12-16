@@ -127,7 +127,7 @@ spider). Three frames raised raw agreement only from 80% to 83% (first 76%, last
 
 **Claim.** The labels are stable, but the only temporal bias beyond chance is weak evidence.
 
-- **Stable labels.** Any `KAPPA_STATIC` from 0.2 to 0.45 and any `MIN_ROOM` from 3 to 5 clips give the same labels
+- **Stable labels.** Any `FRAME_KAPPA_THRESHOLD` from 0.2 to 0.45 and any `MIN_ROOM` from 3 to 5 clips give the same labels
   (5 static, 3 temporal, 6 undetermined). 13 of 14 hold for every combination of 0.2–0.4 and 2–4 clips; only
   gentle / firm / aggressive flips (room 2.8, kappa 0.29). The 0.8 agreement bar used before had no stable range.
 - **The one temporal bias beyond chance.** "Who is ahead" (agent_b 27, agent_a 10, level 3) is robustly temporal and
@@ -135,4 +135,4 @@ spider). Three frames raised raw agreement only from 80% to 83% (first 76%, last
   it pools `agent_a` / `agent_b` questions whose meaning depends on each caption's word order.
 - The other two temporal biases (succeeds / fails, larger agent ahead) show no significant shift.
 
-**See it.** Section 7, the sweep tables (labels per `KAPPA_STATIC` and per `MIN_ROOM`, then one row per shared bias).
+**See it.** Section 7, the sweep tables (labels per `FRAME_KAPPA_THRESHOLD` and per `MIN_ROOM`, then one row per shared bias).

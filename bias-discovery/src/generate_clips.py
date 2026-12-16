@@ -164,7 +164,8 @@ def main():
     seeds = sorted(set(args.seeds)) if args.seeds else list(range(args.max_seeds))
     if args.pull:
         log(f"pulled {pull_clips(args.repo, args.run, clip_dir)} clips from {args.repo}")
-    save_clip_table(prompts, clip_dir, out / "clips.csv")  # also lists clips copied in from another machine
+    clips = save_clip_table(prompts, clip_dir, out / "clips.csv")  # also lists clips copied in from another machine
+    log(f"clips.csv: {len(clips)} clips, seeds {clip_seeds(clip_dir)}")
 
     # seed by seed, so every prompt has the same number of clips at any point
     to_generate = [(row, noise_seed) for noise_seed in seeds for row in prompts.itertuples()
